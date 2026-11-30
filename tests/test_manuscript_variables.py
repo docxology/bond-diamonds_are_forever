@@ -287,7 +287,7 @@ def test_pinned_manuscript_date_accepts_a_quoted_string() -> None:
 def test_pinned_manuscript_date_normalises_a_yaml_date_object() -> None:
     """Unquoted YAML ``date:`` parses to ``datetime.date`` — still ISO, still pinned."""
     assert mv.pinned_manuscript_date({"date": dt.date(2026, 8, 4)}) == "2026-08-04"
-    stamped = dt.datetime(2026, 8, 4, 12, 30, tzinfo=dt.timezone.utc)
+    stamped = dt.datetime(2026, 8, 4, 12, 30, tzinfo=dt.UTC)
     assert mv.pinned_manuscript_date({"date": stamped}) == "2026-08-04T12:30:00+00:00"
 
 
@@ -352,7 +352,7 @@ def test_regeneration_is_byte_identical_across_a_second_boundary(tmp_path: Path)
 
     # Non-vacuity: the comparison is meaningless unless real artifacts landed.
     assert "data/manuscript_variables.json" in before
-    assert "docs/manuscript/05_experimental_setup.md" in before
+    assert "manuscript/05_experimental_setup.md" in before
     assert len(before) >= 10
     assert set(before) == set(after)
 
