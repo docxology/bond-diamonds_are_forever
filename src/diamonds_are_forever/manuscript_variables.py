@@ -1,13 +1,13 @@
 """Manuscript variable hydration for CONFLICT STONE.
 
-Every ``{{TOKEN}}`` in ``manuscript/NN_*.md`` resolves through
-:func:`generate_variables`, which reads ``manuscript/config.yaml`` plus the
+Every ``{{TOKEN}}`` in ``docs/manuscript/NN_*.md`` resolves through
+:func:`generate_variables`, which reads ``docs/manuscript/config.yaml`` plus the
 computed analytic metrics from the pure domain modules. Metrics are never
 hand-authored in prose — they flow through this module so the manuscript cannot
 drift from the code it describes.
 
 No value here is read from the wall clock. The manuscript is stamped with
-``paper.date`` from ``manuscript/config.yaml`` — a committed, reviewable value —
+``paper.date`` from ``docs/manuscript/config.yaml`` — a committed, reviewable value —
 so re-running hydration on the same interpreter rewrites byte-identical
 artifacts. ``tests/test_manuscript_variables.py`` pins that property by running
 the generator twice across a whole-second boundary and diffing the bytes.
@@ -44,13 +44,13 @@ __all__ = [
 ]
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "manuscript" / "config.yaml"
+DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript/config.yaml"
 
 _TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
 
 
 def load_manuscript_config(config_path: str | Path | None = None) -> dict[str, Any]:
-    """Load and validate ``manuscript/config.yaml`` (or an explicit path)."""
+    """Load and validate ``docs/manuscript/config.yaml`` (or an explicit path)."""
     path = Path(config_path) if config_path is not None else DEFAULT_CONFIG_PATH
     if not path.is_file():
         raise FileNotFoundError(f"manuscript config not found: {path}")
@@ -65,7 +65,7 @@ def pinned_manuscript_date(paper: dict[str, Any]) -> str:
     """Return the committed edition date used to stamp the manuscript.
 
     The stamp is deliberately *not* a wall clock. It is read from ``paper.date``
-    in ``manuscript/config.yaml``, which is committed and reviewed like any other
+    in ``docs/manuscript/config.yaml``, which is committed and reviewed like any other
     input, so two hydration runs write identical bytes. YAML parses an unquoted
     ``date:`` into a ``datetime.date``; both that and the quoted string form
     normalise to ISO-8601 here.
@@ -89,7 +89,7 @@ def generate_variables(
     """Compute the ``{{TOKEN}}`` -> value mapping for the CONFLICT STONE manuscript.
 
     Args:
-        config_path: Override for ``manuscript/config.yaml``.
+        config_path: Override for ``docs/manuscript/config.yaml``.
 
     The analytic tokens are computed live from the frozen canonical datasets in
     the pure domain core, so the manuscript cannot drift from the code.
@@ -224,7 +224,7 @@ def resolve_manuscript_tree(
     Returns the output directory and the sorted list of resolved file names.
     """
     manuscript_dir = (
-        Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "manuscript"
+        Path(manuscript_dir) if manuscript_dir is not None else PACKAGE_ROOT / "docs/manuscript"
     )
     output_dir = (
         Path(output_dir) if output_dir is not None else PACKAGE_ROOT / "output" / "manuscript"

@@ -30,7 +30,7 @@ Adapter and manifest modules
 - :mod:`~diamonds_are_forever.mission` — the frozen ``MissionProvider``
   adapter and the ``register_gadgets`` hook.
 - :mod:`~diamonds_are_forever.manuscript_variables` — ``{{TOKEN}}`` hydration
-  from ``manuscript/config.yaml`` plus the live core.
+  from ``docs/manuscript/config.yaml`` plus the live core.
 - :mod:`~diamonds_are_forever.figures` — deterministic matplotlib figures.
 """
 

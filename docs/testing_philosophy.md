@@ -41,7 +41,7 @@ computations over the frozen canonical datasets and the real BOND-API protocol.
 - **Determinism proofs**: call a function twice and compare; run the full
   mission twice and compare `Provenance.input_hash` and `Debrief.lessons`.
 - **Manuscript token gate**: `test_live_token_cross_reference` scans
-  `manuscript/[0-9]*.md` (numbered sections only) and asserts every `{{TOKEN}}`
+  `docs/manuscript/[0-9]*.md` (numbered sections only) and asserts every `{{TOKEN}}`
   resolves through `generate_variables()`. Guide files (`SYNTAX.md`,
   `AGENTS.md`) legitimately show literal braces and are excluded.
 - **Constant-derivation bindings**:

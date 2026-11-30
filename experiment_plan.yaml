@@ -49,5 +49,5 @@ figures:
   expected: 8
   output_dir: output/figures
 manuscript_tokens:
-  block: "manuscript/config.yaml + src/diamonds_are_forever/manuscript_variables.py"
-  cross-ref_gate: "every {{TOKEN}} in manuscript/[0-9]*.md resolves"
+  block: "docs/manuscript/config.yaml + src/diamonds_are_forever/manuscript_variables.py"
+  cross-ref_gate: "every {{TOKEN}} in docs/manuscript/[0-9]*.md resolves"

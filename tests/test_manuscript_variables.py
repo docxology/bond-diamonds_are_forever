@@ -24,7 +24,7 @@ from diamonds_are_forever import (
 from diamonds_are_forever import manuscript_variables as mv
 
 ROOT = Path(__file__).resolve().parents[1]
-MANUSCRIPT = ROOT / "manuscript"
+MANUSCRIPT = ROOT / "docs/manuscript"
 
 _TOKEN_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
@@ -228,7 +228,7 @@ def test_generate_variables_mission_not_mapping_raises(tmp_path: Path) -> None:
 
 
 def _seed_manuscript(tmp_path: Path) -> Path:
-    manuscript_dir = tmp_path / "manuscript"
+    manuscript_dir = tmp_path / "docs/manuscript"
     manuscript_dir.mkdir(parents=True, exist_ok=True)
     (manuscript_dir / "00_abstract.md").write_text(
         "Abstract token {{CONFLICT_CODENAME}}.", encoding="utf-8"
@@ -271,7 +271,7 @@ def test_resolve_tree_permissive_allows_unresolved(tmp_path: Path) -> None:
 
 
 def test_resolve_tree_empty_dir_raises(tmp_path: Path) -> None:
-    empty = tmp_path / "manuscript"
+    empty = tmp_path / "docs/manuscript"
     empty.mkdir(parents=True, exist_ok=True)
     with pytest.raises(FileNotFoundError):
         mv.resolve_manuscript_tree({}, manuscript_dir=empty, output_dir=tmp_path / "out")
@@ -337,7 +337,7 @@ def _sleep_past_the_next_whole_second() -> None:
 def test_regeneration_is_byte_identical_across_a_second_boundary(tmp_path: Path) -> None:
     """Two full regenerations must write identical bytes.
 
-    This is the claim made in ``manuscript/06_reproducibility.md``, ``AGENTS.md``,
+    This is the claim made in ``docs/manuscript/06_reproducibility.md``, ``AGENTS.md``,
     ``STANDALONE.md`` and ``docs/agent_instructions.md``. It runs the generator
     twice for real, separated by a whole-second boundary, so reintroducing any
     wall-clock value into a persisted artifact turns this test red.
@@ -352,7 +352,7 @@ def test_regeneration_is_byte_identical_across_a_second_boundary(tmp_path: Path)
 
     # Non-vacuity: the comparison is meaningless unless real artifacts landed.
     assert "data/manuscript_variables.json" in before
-    assert "manuscript/05_experimental_setup.md" in before
+    assert "docs/manuscript/05_experimental_setup.md" in before
     assert len(before) >= 10
     assert set(before) == set(after)
 

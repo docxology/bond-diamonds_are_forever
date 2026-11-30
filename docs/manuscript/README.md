@@ -1,4 +1,4 @@
-# manuscript/ — diamonds_are_forever (CONFLICT STONE)
+# docs/manuscript/ — diamonds_are_forever (CONFLICT STONE)
 
 Source for the CONFLICT STONE manuscript. Numbered `NN_*.md` sections are the
 rendering input; `config.yaml` drives the `{{TOKEN}}` values.

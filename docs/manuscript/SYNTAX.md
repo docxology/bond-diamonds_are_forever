@@ -8,7 +8,7 @@ canonical guide lives in the shared template docs; this file records the
 
 Every numeric/metric token in a numbered section resolves through
 `src/diamonds_are_forever/manuscript_variables.py::generate_variables()`,
-which reads `manuscript/config.yaml` plus the pure analytic core. Never
+which reads `docs/manuscript/config.yaml` plus the pure analytic core. Never
 hand-author a metric in prose.
 
 Full token list (source of truth: `generate_variables()` return dict):
