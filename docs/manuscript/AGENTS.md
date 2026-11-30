@@ -1,6 +1,6 @@
 # Manuscript — diamonds_are_forever (CONFLICT STONE)
 
-Repository-wide agent rules live in `../docs/agent_instructions.md`. This file
+Repository-wide agent rules live in `../agent_instructions.md`. This file
 covers manuscript-specific editing: file roles, the `{{TOKEN}}` protocol, the
 figure protocol, and the token cross-reference gate.
 

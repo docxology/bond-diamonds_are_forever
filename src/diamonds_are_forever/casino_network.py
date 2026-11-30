@@ -244,9 +244,8 @@ def _solve_start(
             if successor == start:
                 circuits.append(tuple(names[i] for i in stack) + (names[start],))
                 found_any = True
-            elif not blocked[successor]:
-                if circuit(successor):
-                    found_any = True
+            elif not blocked[successor] and circuit(successor):
+                found_any = True
         if found_any:
             unblock(vertex)
         else:

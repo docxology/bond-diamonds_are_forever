@@ -20,10 +20,10 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
-import tomllib
 import yaml
 
 from diamonds_are_forever import __version__ as pkg_version
@@ -82,10 +82,10 @@ def test_package_version_is_single_sourced() -> None:
 
     ``pyproject.toml``, ``src/.../__init__.py`` (``__version__``),
     ``mission.py`` (``PACKAGE_VERSION``, which enters the provenance block), and
-    ``manuscript/config.yaml`` (which becomes ``{{CONFLICT_VERSION}}``) are
+    ``docs/manuscript/config.yaml`` (which becomes ``{{CONFLICT_VERSION}}``) are
     independent today; a bump in one must fail here rather than drift silently.
     """
-    config = yaml.safe_load((ROOT / "manuscript" / "config.yaml").read_text(encoding="utf-8"))
+    config = yaml.safe_load((ROOT / "docs/manuscript/config.yaml").read_text(encoding="utf-8"))
     paper_version = config["paper"]["version"]
     versions = {
         "pyproject": _pyproject_version(),
@@ -108,7 +108,7 @@ def test_no_generated_ms_token_is_orphaned() -> None:
     """
     variables = mv.generate_variables()
     used: set[str] = set()
-    for source in sorted((ROOT / "manuscript").glob("[0-9][0-9]_*.md")):
+    for source in sorted((ROOT / "docs/manuscript").glob("[0-9][0-9]_*.md")):
         used |= set(_TOKEN_RE.findall(source.read_text(encoding="utf-8")))
     orphans = set(variables) - used
     assert not orphans, f"generated-but-uncited tokens: {sorted(orphans)}"

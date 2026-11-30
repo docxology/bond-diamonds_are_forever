@@ -16,7 +16,7 @@ bond root, or the template repo. The tree is published at
   computation only.
 - **Determinism.** Fixed canonical datasets, fixed seed, no untracked RNG, no
   wall-clock in persisted artifacts — the manuscript edition stamp is
-  `paper.date` from `manuscript/config.yaml`. Re-running produces byte-identical
+  `paper.date` from `docs/manuscript/config.yaml`. Re-running produces byte-identical
   output on the same interpreter (`PYTHON_VERSION` is the one token read from
   the machine rather than a committed input). Pinned by
   `tests/test_manuscript_variables.py::test_regeneration_is_byte_identical_across_a_second_boundary`.
@@ -38,7 +38,7 @@ bond root, or the template repo. The tree is published at
 2. **Adapter** (`src/diamonds_are_forever/mission.py`): the only module that
    imports `bond_api`; implements the frozen `MissionProvider` contract.
 3. **Manifest/figures** (`manuscript_variables.py`, `figures.py`): read the
-   pure core + `manuscript/config.yaml`.
+   pure core + `docs/manuscript/config.yaml`.
 4. **Scripts** (`scripts/`): thin orchestrators; bootstrap `src/` and forward
    to the core/adapter. No business logic — if you are tempted to compute
    something in `scripts/`, it belongs in `src/`.
@@ -61,7 +61,7 @@ these across packages. Deepen inside them; never alter their public shape.
   its *Numerical cautions* section before touching `first_digit` or
   `trace_origin` — both have non-obvious correct implementations.
 - Consult `docs/testing_philosophy.md` before writing/modifying `pytest` files.
-- Update `manuscript/` sections + `manuscript_variables.py` together whenever
+- Update `docs/manuscript/` sections + `manuscript_variables.py` together whenever
   a behaviour change alters a metric; never hand-author a number in prose. A
   new quantitative claim means a new variable **and** a new token — and the
   expected-key set in `tests/test_manuscript_variables.py` must be updated, or
