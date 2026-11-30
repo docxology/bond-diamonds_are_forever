@@ -24,7 +24,7 @@ scripts/
   generate_figures.py      renders output/figures/*.png
   z_generate_manuscript_variables.py  hydrates output/manuscript/*
 tests/                     deterministic tests, zero mocks
-manuscript/                config.yaml + numbered sections ({{TOKEN}}s)
+docs/manuscript/                config.yaml + numbered sections ({{TOKEN}}s)
 data/claim_ledger.yaml     each headline number and the call that produces it
 ```
 
@@ -113,7 +113,7 @@ constant, not behaviour.
 |---|---|---|
 | Pure core (the seven above) | stdlib only (`beam_physics` re-uses an `orbital_mirror` constant) | NO `bond_api`, NO `infrastructure` |
 | Adapter (`mission`) | pure core + `bond_api` | sole importer of `bond_api` |
-| Manifest/figures | pure core + `yaml` / `matplotlib` | reads `manuscript/config.yaml` |
+| Manifest/figures | pure core + `yaml` / `matplotlib` | reads `docs/manuscript/config.yaml` |
 | Scripts | adapter / core | thin orchestration only |
 
 The pure core is deliberately infrastructure-free so it stays importable even

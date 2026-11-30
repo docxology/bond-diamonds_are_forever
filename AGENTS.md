@@ -20,7 +20,7 @@ default branch `main`).
 - **≥90% line+branch coverage** on `src/`.
 - **Deterministic**: fixed canonical datasets, fixed seed, no untracked RNG, no
   wall-clock in persisted artifacts. The manuscript edition stamp comes from
-  `paper.date` in `manuscript/config.yaml`, never from `datetime.now`;
+  `paper.date` in `docs/manuscript/config.yaml`, never from `datetime.now`;
   `tests/test_manuscript_variables.py::test_regeneration_is_byte_identical_across_a_second_boundary`
   regenerates twice across a second boundary and diffs the bytes.
 - **Thin orchestrators** in `scripts/`; business logic in `src/`.
@@ -93,7 +93,7 @@ non-determinism.
 
 ## Manuscript
 
-Metrics flow from `manuscript/config.yaml` + `src/.../manuscript_variables.py`
+Metrics flow from `docs/manuscript/config.yaml` + `src/.../manuscript_variables.py`
 into `{{TOKEN}}`s. Never write a number into a section file. This covers model
 constants too — thresholds, critical values, and requirements are exported as
 named constants from their owning module and cited as tokens.
@@ -110,5 +110,5 @@ in `tests/test_manuscript_variables.py`.
 - `docs/architecture.md` — module-by-module design, the `MissionProvider`
   mapping, and two numerical traps. Read before altering `src/`/`scripts/`.
 - `docs/testing_philosophy.md` — before writing/modifying `pytest` files.
-- `manuscript/SYNTAX.md` — manuscript token + figure protocol.
+- `docs/manuscript/SYNTAX.md` — manuscript token + figure protocol.
 - `data/claim_ledger.yaml` — headline claims and the calls producing them.
