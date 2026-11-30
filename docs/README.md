@@ -29,7 +29,7 @@ Forever (1971)*. Four documents, each answering a different question.
 | `../README.md` | Package overview, module table, install and verify commands |
 | `../AGENTS.md` | Package-root agent rules and the layer contract summary |
 | `../TODO.md` | Remaining work |
-| `../manuscript/SYNTAX.md` | Manuscript token and figure protocol |
+| `manuscript/SYNTAX.md` | Manuscript token and figure protocol |
 | `../data/claim_ledger.yaml` | Each headline number and the exact call that produces it |
 | `../domain_profile.yaml` | The declared review gates and expected artifacts |
 

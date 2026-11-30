@@ -8,4 +8,4 @@ Rules for tests in `diamonds_are_forever`.
 - Deterministic: fixed inputs, no RNG, no wall-clock assertions.
 - Name files `test_<module>.py`; functions `test_*`.
 - Keep the live manuscript-token cross-reference gate passing whenever
-  `manuscript/NN_*.md` or `generate_variables()` changes.
+  `docs/manuscript/NN_*.md` or `generate_variables()` changes.

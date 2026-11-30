@@ -141,7 +141,7 @@ than any figure quoted in prose. Zero mocks, zero skips.
 Deterministic by construction: fixed canonical datasets, no RNG, and every
 mission outcome carries a SHA-256 fingerprint of its inputs, so two runs
 produce byte-identical debriefs. Manuscript hydration is deterministic on the
-same footing — the edition stamp is `paper.date` from `manuscript/config.yaml`
+same footing — the edition stamp is `paper.date` from `docs/manuscript/config.yaml`
 rather than a clock reading, so regenerating `output/` rewrites the same bytes
 (`PYTHON_VERSION` is the only token read from the machine, so byte-identity is
 claimed for reruns on the same interpreter).
@@ -152,7 +152,7 @@ claimed for reruns on the same interpreter).
 src/diamonds_are_forever/   pure core (7 modules) + mission adapter + figures + manifest vars
 scripts/                    thin phase CLIs and generators
 tests/                      deterministic tests (coverage-gated, zero mocks)
-manuscript/                 config + numbered sections ({{TOKEN}}-driven)
+docs/manuscript/                 config + numbered sections ({{TOKEN}}-driven)
 docs/                       agent instructions, architecture, testing philosophy
 data/claim_ledger.yaml      headline claims mapped to the calls that produce them
 output/                     regenerated artifacts (figures, hydrated manuscript) — disposable
