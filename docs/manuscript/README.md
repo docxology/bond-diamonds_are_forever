@@ -25,3 +25,15 @@ rendering input; `config.yaml` drives the `{{TOKEN}}` values.
 
 `output/manuscript/` is the generated, token-resolved copy of these sections —
 output, not maintained source.
+
+## Render
+
+Prerequisites: Python 3.11+ with `uv`; Pandoc 3.x and XeLaTeX for the PDF.
+
+```bash
+uv run python scripts/z_generate_manuscript_variables.py
+```
+
+Writes `output/data/manuscript_variables.json` and the token-resolved sections
+to `output/manuscript/`; figures land in `output/figures/` where generated.
+Build the PDF from `output/manuscript/` with Pandoc.
