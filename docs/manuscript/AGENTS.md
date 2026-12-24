@@ -50,16 +50,16 @@ uv run python scripts/z_generate_manuscript_variables.py  # strict: fails on lef
 Reference figures via Pandoc-crossref (`[@fig:label]`), never hardcoded
 numbers or `\ref{}` directly:
 
-| Label | PNG (relative) |
+| Label | PNG (relative to `output/manuscript/`) |
 |---|---|
-| `{#fig:provenance}` | `../output/figures/provenance_chain.png` |
-| `{#fig:smuggling}` | `../output/figures/smuggling_route.png` |
-| `{#fig:lot}` | `../output/figures/lot_forensics.png` |
-| `{#fig:casino}` | `../output/figures/casino_network.png` |
-| `{#fig:benford}` | `../output/figures/benford_ledger.png` |
-| `{#fig:orbital}` | `../output/figures/orbital_visibility.png` |
-| `{#fig:cargo}` | `../output/figures/cargo_sweep.png` |
-| `{#fig:beam}` | `../output/figures/beam_physics.png` |
+| `{#fig:provenance}` | `../figures/provenance_chain.png` |
+| `{#fig:smuggling}` | `../figures/smuggling_route.png` |
+| `{#fig:lot}` | `../figures/lot_forensics.png` |
+| `{#fig:casino}` | `../figures/casino_network.png` |
+| `{#fig:benford}` | `../figures/benford_ledger.png` |
+| `{#fig:orbital}` | `../figures/orbital_visibility.png` |
+| `{#fig:cargo}` | `../figures/cargo_sweep.png` |
+| `{#fig:beam}` | `../figures/beam_physics.png` |
 
 Regenerate with `scripts/generate_figures.py`; generator code lives in
 `../src/diamonds_are_forever/figures.py`.

@@ -46,7 +46,7 @@ __all__ = [
 PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG_PATH = PACKAGE_ROOT / "docs/manuscript/config.yaml"
 
-_TOKEN_RE = re.compile(r"\{\{[A-Z0-9_]+\}\}")
+_TOKEN_RE = re.compile(r"\{\{[^{}]*\}\}")
 
 
 def load_manuscript_config(config_path: str | Path | None = None) -> dict[str, Any]:
@@ -218,8 +218,8 @@ def resolve_manuscript_tree(
     """Copy each manuscript section to ``output/manuscript/``, substituting tokens.
 
     Only ``NN_*.md`` section files are copied (not sidecars such as SYNTAX.md).
-    In strict mode any leftover ``{{TOKEN}}`` fails the resolution so the
-    manuscript can never render with raw braces.
+    In strict mode any leftover ``{{...}}`` fails the resolution — regardless of
+    token case — so the manuscript can never render with raw braces.
 
     Returns the output directory and the sorted list of resolved file names.
     """

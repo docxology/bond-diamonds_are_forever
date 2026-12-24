@@ -12,7 +12,7 @@ documented coverage of {{PROVENANCE_COVERAGE_PCT}}. The chain is therefore
 conflict-free = **{{PROVENANCE_CONFLICT_FREE}}**. Figure
 [@fig:provenance] marks each handoff as documented or a break point.
 
-![Provenance chain: documented handoffs vs. break points](../output/figures/provenance_chain.png){#fig:provenance}
+![Provenance chain: documented handoffs vs. break points](../figures/provenance_chain.png){#fig:provenance}
 
 ## Smuggling corridor routing
 
@@ -30,7 +30,7 @@ seizure risk, which is why the survival probabilities barely differ. Figure
 [@fig:smuggling] plots the corridor expected costs with the optimum route
 marked.
 
-![Smuggling corridor expected costs (red = optimum route)](../output/figures/smuggling_route.png){#fig:smuggling}
+![Smuggling corridor expected costs (red = optimum route)](../figures/smuggling_route.png){#fig:smuggling}
 
 **Cargo-value sensitivity is reported as measured, not asserted.** The
 optimal route is cargo-dependent: at low cargo value the transport cost
@@ -42,7 +42,7 @@ rises as the optimum switches from the Paris leg to the New York leg — so no
 single figure stands in for the dependency, and the canonical
 {{SMUGGLE_CARGO_VALUE_M}} M USD point is marked.
 
-![Route reduction vs. cargo value (canonical {{SMUGGLE_CARGO_VALUE_M}} M USD marked)](../output/figures/cargo_sweep.png){#fig:cargo}
+![Route reduction vs. cargo value (canonical {{SMUGGLE_CARGO_VALUE_M}} M USD marked)](../figures/cargo_sweep.png){#fig:cargo}
 
 ## Lot forensics
 
@@ -57,7 +57,7 @@ independent — one physical, one accounting — so the verdict does not rest on
 single instrument. Figure [@fig:lot] shows the per-handoff weight deltas
 against the cutting allowance.
 
-![Lot weight reconciliation](../output/figures/lot_forensics.png){#fig:lot}
+![Lot weight reconciliation](../figures/lot_forensics.png){#fig:lot}
 
 ## Casino money movement
 
@@ -68,7 +68,7 @@ Detection surfaces {{CASINO_MONEY_CYCLES}} distinct money cycles, and the
 laundering closure — the share of flow that circulates — is
 {{CASINO_LAUNDERING_CLOSURE_PCT}}. Figure [@fig:casino] visualises the graph.
 
-![Las Vegas casino money movement](../output/figures/casino_network.png){#fig:casino}
+![Las Vegas casino money movement](../figures/casino_network.png){#fig:casino}
 
 ## Benford's-law ledger audit
 
@@ -102,7 +102,7 @@ detection accuracy: it shows the implemented test separates *these* halves. No
 false-positive or false-negative rate is estimated here, and none should be
 read off it.
 
-![Casino ledger vs. Benford's law: legitimate baseline (negative control), full ledger, and the Benford expectation](../output/figures/benford_ledger.png){#fig:benford}
+![Casino ledger vs. Benford's law: legitimate baseline (negative control), full ledger, and the Benford expectation](../figures/benford_ledger.png){#fig:benford}
 
 ## Orbital-mirror targeting
 
@@ -114,7 +114,7 @@ exists for it from this post, whatever the mirror's power. Figure
 [@fig:orbital] reports the slant range of each target, shaded by beam
 visibility.
 
-![Orbital-mirror slant range and visibility](../output/figures/orbital_visibility.png){#fig:orbital}
+![Orbital-mirror slant range and visibility](../figures/orbital_visibility.png){#fig:orbital}
 
 ## Beam delivery physics
 
@@ -133,7 +133,7 @@ constraint, and the dwell time is what a moving target denies. Figure
 [@fig:beam] shows delivered irradiance versus mirror diameter with the
 requirement marked.
 
-![Beam delivery vs. mirror size at GEO](../output/figures/beam_physics.png){#fig:beam}
+![Beam delivery vs. mirror size at GEO](../figures/beam_physics.png){#fig:beam}
 
 ## Mission outcome
 
