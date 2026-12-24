@@ -46,6 +46,12 @@ def test_first_digit_rejects_non_positive() -> None:
         first_digit(-3.0)
 
 
+@pytest.mark.parametrize("value", (float("inf"), float("-inf"), float("nan")))
+def test_first_digit_rejects_non_finite(value: float) -> None:
+    with pytest.raises(ValueError, match="non-finite"):
+        first_digit(value)
+
+
 def test_first_digit_rejects_non_number() -> None:
     with pytest.raises(TypeError):
         first_digit("4")  # type: ignore[arg-type]
@@ -123,6 +129,12 @@ def test_benford_report_ignores_non_positive_amounts() -> None:
     report = benford_report((-5.0, 0.0, 3.0, 30.0))
     assert report.transactions == 2
     assert report.distribution["3"] == 2
+
+
+@pytest.mark.parametrize("amount", (float("inf"), float("-inf"), float("nan")))
+def test_benford_report_rejects_non_finite_amounts(amount: float) -> None:
+    with pytest.raises(ValueError, match="finite"):
+        benford_report((amount, 1.0))
 
 
 def test_benford_report_all_round_numbers_is_anomalous() -> None:

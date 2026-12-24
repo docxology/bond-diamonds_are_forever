@@ -192,6 +192,18 @@ def _benford_plot_data() -> tuple[list[int], list[float], list[float], list[floa
     return digits, control_freq, observed, expected
 
 
+def _benford_legend_labels(data: dict[str, object]) -> tuple[str, str]:
+    """Legend labels derived from the live chi-square verdict flags."""
+    control_chi = cast(float, data["control_chi"])
+    full_chi = cast(float, data["full_chi"])
+    control_word = "conforms" if cast(bool, data["control_conforms"]) else "anomalous"
+    full_word = "conforms" if cast(bool, data["full_conforms"]) else "anomalous"
+    return (
+        f"legitimate baseline (chi2={control_chi:.2f}, {control_word})",
+        f"full ledger (chi2={full_chi:.2f}, {full_word})",
+    )
+
+
 def generate_benford_figure(output_path: str | Path) -> Path:
     """The matched control pair against the Benford expectation.
 
@@ -202,22 +214,21 @@ def generate_benford_figure(output_path: str | Path) -> Path:
     """
     data = benford_figure_data()
     digits, control_freq, observed, expected = _benford_plot_data()
-    control_chi = cast(float, data["control_chi"])
-    full_chi = cast(float, data["full_chi"])
+    control_label, full_label = _benford_legend_labels(data)
     figure, axis = plt.subplots(figsize=(8, 4))
     axis.bar(
         [d - 0.27 for d in digits],
         control_freq,
         width=0.27,
         color="#0369a1",
-        label=f"legitimate baseline (chi2={control_chi:.2f}, conforms)",
+        label=control_label,
     )
     axis.bar(
         digits,
         observed,
         width=0.27,
         color="#0f766e",
-        label=f"full ledger (chi2={full_chi:.2f}, anomalous)",
+        label=full_label,
     )
     axis.bar([d + 0.27 for d in digits], expected, width=0.27, color="#b91c1c", label="Benford")
     axis.set_xticks(digits)

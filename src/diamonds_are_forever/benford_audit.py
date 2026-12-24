@@ -97,10 +97,12 @@ def first_digit(value: float) -> int:
 
     Raises:
         TypeError: if ``value`` is not a number.
-        ValueError: if ``value`` is not positive.
+        ValueError: if ``value`` is non-finite or not positive.
     """
     if not isinstance(value, (int, float)) or isinstance(value, bool):
         raise TypeError("value must be a non-boolean number")
+    if isinstance(value, float) and not math.isfinite(value):
+        raise ValueError("first digit is undefined for non-finite values")
     if value <= 0:
         raise ValueError("first digit is undefined for non-positive values")
     if isinstance(value, int):
@@ -161,15 +163,18 @@ def digit_contributions(counts: Mapping[int, int]) -> dict[int, float]:
 def benford_report(amounts: Sequence[float]) -> BenfordReport:
     """Audit a ledger against Benford's law.
 
-    Non-positive amounts are ignored (they have no leading digit). Returns a
-    deterministic :class:`BenfordReport` with the transaction count, the
-    chi-square statistic, the critical value, a ``conforms`` verdict, and the
-    digit distribution.
+    Non-positive amounts are ignored (they have no leading digit). Non-finite
+    amounts are rejected with :class:`ValueError`. Returns a deterministic
+    :class:`BenfordReport` with the transaction count, the chi-square
+    statistic, the critical value, a ``conforms`` verdict, and the digit
+    distribution.
     """
     if not isinstance(amounts, Sequence):
         raise TypeError("amounts must be a sequence of numbers")
     counts: Counter[int] = Counter()
     for amount in amounts:
+        if isinstance(amount, float) and not math.isfinite(amount):
+            raise ValueError("ledger amounts must be finite")
         if isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount > 0:
             counts[first_digit(amount)] += 1
     statistic = benford_chi_square(counts)
