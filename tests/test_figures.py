@@ -14,6 +14,7 @@ import pytest
 
 from diamonds_are_forever import benford_audit, smuggling_routes
 from diamonds_are_forever.figures import (
+    _benford_legend_labels,
     benford_figure_data,
     cargo_sweep_figure_data,
     generate_all_figures,
@@ -100,6 +101,27 @@ def test_benford_figure_data_binds_to_the_ledger() -> None:
     # dataset — a proxy that plotted the wrong expectation would fail here.
     for digit, expectation in zip(data["digits"], data["expected"]):
         assert expectation == pytest.approx(benford_audit.expected_benford_frequency(digit))
+
+
+def test_benford_legend_labels_follow_verdict_flags() -> None:
+    """Flipping a verdict flag must flip the corresponding legend word."""
+    data = benford_figure_data()
+    for control_conforms, full_conforms in (
+        (True, True),
+        (True, False),
+        (False, True),
+        (False, False),
+    ):
+        flags = {
+            **data,
+            "control_conforms": control_conforms,
+            "full_conforms": full_conforms,
+        }
+        control_label, full_label = _benford_legend_labels(flags)
+        control_word = "conforms" if control_conforms else "anomalous"
+        full_word = "conforms" if full_conforms else "anomalous"
+        assert control_label.endswith(f", {control_word})")
+        assert full_label.endswith(f", {full_word})")
 
 
 def test_cargo_sweep_figure_data_binds_to_the_router() -> None:
