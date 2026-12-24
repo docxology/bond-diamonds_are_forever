@@ -15,7 +15,7 @@ CONFLICT STONE is reproducible by construction.
   `manuscript_variables.json`; the test suite asserts both directly, running the
   generator twice across a whole-second boundary so a reintroduced clock would
   be caught. The manuscript edition is stamped from `paper.date` in
-  `manuscript/config.yaml`, never from the clock. The single token read from the
+  `docs/manuscript/config.yaml`, never from the clock. The single token read from the
   machine rather than a committed input is `PYTHON_VERSION`, which is provenance
   of the interpreter: byte-identity is claimed for reruns on the same
   interpreter version.

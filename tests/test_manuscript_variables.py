@@ -26,7 +26,7 @@ from diamonds_are_forever import manuscript_variables as mv
 ROOT = Path(__file__).resolve().parents[1]
 MANUSCRIPT = ROOT / "docs/manuscript"
 
-_TOKEN_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+_TOKEN_RE = re.compile(r"\{\{([^{}]*)\}\}")
 
 
 def _write_config(path: Path, data: object) -> Path:
@@ -257,6 +257,42 @@ def test_resolve_tree_strict_rejects_unresolved(tmp_path: Path) -> None:
     with pytest.raises(ValueError):
         mv.resolve_manuscript_tree({}, manuscript_dir=manuscript_dir, output_dir=tmp_path / "out")
     # SYNTAX.md with literal braces is ignored (not a numbered section).
+
+
+@pytest.mark.parametrize("token", ["{{lowercase_token}}", "{{Mixed_Case}}", "{{TOKEN }}"])
+def test_resolve_tree_strict_rejects_non_uppercase_tokens(tmp_path: Path, token: str) -> None:
+    """Strict mode must catch raw braces regardless of token case or padding."""
+    manuscript_dir = tmp_path / "docs/manuscript"
+    manuscript_dir.mkdir(parents=True, exist_ok=True)
+    (manuscript_dir / "00_abstract.md").write_text(f"Bad {token} here.", encoding="utf-8")
+    with pytest.raises(ValueError, match="unresolved manuscript tokens"):
+        mv.resolve_manuscript_tree({}, manuscript_dir=manuscript_dir, output_dir=tmp_path / "out")
+
+
+def test_syntax_token_list_matches_generate_variables() -> None:
+    """SYNTAX.md advertises the full token list; it must equal the generated keys."""
+    syntax = (MANUSCRIPT / "SYNTAX.md").read_text(encoding="utf-8")
+    block = re.search(r"Full token list.*?```\n(.*?)```", syntax, re.DOTALL)
+    assert block is not None, "SYNTAX.md is missing the token list block"
+    listed = set(re.findall(r"[A-Z][A-Z0-9_]+", block.group(1)))
+    assert listed == set(mv.generate_variables())
+
+
+def test_hydrated_manuscript_figure_links_resolve(tmp_path: Path) -> None:
+    """Every figure link in the hydrated tree resolves to a generated PNG."""
+    from diamonds_are_forever.figures import generate_all_figures
+
+    output_dir = tmp_path / "manuscript"
+    mv.resolve_manuscript_tree(
+        mv.generate_variables(), manuscript_dir=MANUSCRIPT, output_dir=output_dir
+    )
+    generated = {path.resolve() for path in generate_all_figures(tmp_path / "figures")}
+    image_re = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+    referenced: set[Path] = set()
+    for section in sorted(output_dir.glob("[0-9][0-9]_*.md")):
+        for target in image_re.findall(section.read_text(encoding="utf-8")):
+            referenced.add((section.parent / target).resolve())
+    assert referenced == generated
 
 
 def test_resolve_tree_permissive_allows_unresolved(tmp_path: Path) -> None:

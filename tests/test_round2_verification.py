@@ -40,7 +40,7 @@ from diamonds_are_forever.smuggling_routes import Corridor
 
 ROOT = Path(__file__).resolve().parents[1]
 
-_TOKEN_RE = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
+_TOKEN_RE = re.compile(r"\{\{([^{}]*)\}\}")
 
 
 # ------------------------------------------------------------------ V2

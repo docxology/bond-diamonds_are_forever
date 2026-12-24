@@ -41,7 +41,7 @@ looks like, and the command that closes it. Nothing here has been started.
 
 **Resolution: the claim was made true.** `GENERATION_TIMESTAMP` is gone. The
 manuscript is now stamped `MANUSCRIPT_DATE`, read from `paper.date` in
-`manuscript/config.yaml` by `manuscript_variables.pinned_manuscript_date()` — a
+`docs/manuscript/config.yaml` by `manuscript_variables.pinned_manuscript_date()` — a
 committed input, not a clock; a config with no `date` raises rather than falling
 back to `datetime.now`. `manuscript/05_experimental_setup.md`,
 `manuscript/SYNTAX.md`, `manuscript/06_reproducibility.md`, `AGENTS.md`,
@@ -81,7 +81,7 @@ artifact"). The mission outcome itself *is* clean (`mission.py:389` pins
 `wall_time_s=0.0`); the manuscript pipeline is not.
 
 **Done:** either the timestamp is removed/pinned (a `SOURCE_DATE_EPOCH`-style
-override, or `paper.date` from `manuscript/config.yaml:10`) so hydration is
+override, or `paper.date` from `docs/manuscript/config.yaml:10`) so hydration is
 byte-reproducible, or all four claims are narrowed to name the timestamp as the
 one deliberate exception. Whichever is chosen, a test must pin it.
 
@@ -214,7 +214,7 @@ so the literal is checked against its source of truth rather than against itself
 
 `pyproject.toml:11`, `src/diamonds_are_forever/__init__.py:39`,
 `src/diamonds_are_forever/mission.py:53` (`PACKAGE_VERSION`, the value that goes
-into the `Provenance` block), and `manuscript/config.yaml:9` (the value that
+into the `Provenance` block), and `docs/manuscript/config.yaml:9` (the value that
 becomes `{{CONFLICT_VERSION}}`) all say `"0.1.0"` independently.
 `manuscript/06_reproducibility.md:9-10` says the mission outcome carries "a
 package version ({{CONFLICT_VERSION}})" — but that token is read from the YAML

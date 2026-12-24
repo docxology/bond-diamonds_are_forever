@@ -18,7 +18,7 @@ ledger audit, orbital-mirror targeting, and beam-delivery physics.
   `register_gadgets` hook; discovered by slug `diamonds_are_forever`. Its
   public shape is frozen — deepen inside, never break discovery.
 - Manifest: `manuscript_variables.py` hydrates every `{{TOKEN}}` from
-  `manuscript/config.yaml` + the core (run
+  `docs/manuscript/config.yaml` + the core (run
   `scripts/z_generate_manuscript_variables.py` for the live count and values);
   `figures.py` renders 8 deterministic PNGs.
 - Model constants the manuscript quotes (cutting allowance, density window,

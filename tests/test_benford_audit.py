@@ -32,6 +32,13 @@ def test_first_digit_known_values() -> None:
     assert first_digit(9_999.0) == 9
 
 
+def test_first_digit_large_integers_are_exact() -> None:
+    """Integers above 2**53 must not round through float."""
+    assert first_digit(999_999_999_999_999_999_999) == 9
+    assert first_digit(10**20 - 1) == 9
+    assert first_digit(10**20) == 1
+
+
 def test_first_digit_rejects_non_positive() -> None:
     with pytest.raises(ValueError):
         first_digit(0)

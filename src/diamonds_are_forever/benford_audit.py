@@ -75,8 +75,10 @@ class BenfordReport:
 def first_digit(value: float) -> int:
     """Leading digit (1-9) of a positive number.
 
-    The digit is derived by exact integer arithmetic on the value's rational
-    representation, deliberately avoiding two tempting shortcuts:
+    Integers are handled in exact Python integer arithmetic, so values above
+    ``2**53`` never pass through a lossy ``float`` conversion. Floats use exact
+    integer arithmetic on the value's rational representation, deliberately
+    avoiding two tempting shortcuts:
 
     * **iterative scaling** (``while m < 1.0: m *= 10.0``) re-rounds on every
       step, so error compounds across the exponent range and small magnitudes
@@ -101,6 +103,11 @@ def first_digit(value: float) -> int:
         raise TypeError("value must be a non-boolean number")
     if value <= 0:
         raise ValueError("first digit is undefined for non-positive values")
+    if isinstance(value, int):
+        magnitude = abs(value)
+        while magnitude >= 10:
+            magnitude //= 10
+        return magnitude
     numerator, denominator = abs(float(value)).as_integer_ratio()
     while numerator >= 10 * denominator:
         denominator *= 10

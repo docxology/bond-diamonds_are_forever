@@ -25,7 +25,7 @@ repository. Metadata sidecars (`.zenodo.json`, `CITATION.cff`,
   importable standalone.
 - Deterministic: frozen canonical datasets, fixed seed, no RNG, no wall-clock
   in persisted artifacts (the manuscript stamp is `paper.date` from
-  `manuscript/config.yaml`). Two hydration runs write identical bytes on the
+  `docs/manuscript/config.yaml`). Two hydration runs write identical bytes on the
   same interpreter; the suite asserts it.
 - Zero mocks: all tests run real computations over real data.
 - Covered: `uv run pytest tests/ --cov=src --cov-fail-under=90` (≥90% gate).
