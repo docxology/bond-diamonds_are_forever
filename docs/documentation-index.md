@@ -1,30 +1,60 @@
-# Documentation index
+# Documentation index — Diamonds Are Forever: CONFLICT STONE — Special-Agent Mission Software
 
-Generated/curated index for `Diamonds Are Forever` documentation.
+BOND film package implementing deterministic custody provenance, smuggling routing, lot forensics, casino-network/Benford audit, and orbital-mirror beam analysis behind the frozen bond-api MissionProvider contract.
+
+## Standard documents
 
 | Document | Purpose |
 | --- | --- |
-| [`docs/AGENTS.md`](AGENTS.md) | Documentation source |
-| [`docs/README.md`](README.md) | Documentation source |
-| [`docs/agent_instructions.md`](agent_instructions.md) | Documentation source |
-| [`docs/api/README.md`](api/README.md) | Documentation source |
-| [`docs/api/index.md`](api/index.md) | Documentation source |
-| [`docs/architecture.md`](architecture.md) | Documentation source |
-| [`docs/guides/setup.md`](guides/setup.md) | Documentation source |
-| [`docs/guides/verification.md`](guides/verification.md) | Documentation source |
-| [`docs/manuscript/00_abstract.md`](manuscript/00_abstract.md) | Documentation source |
-| [`docs/manuscript/01_introduction.md`](manuscript/01_introduction.md) | Documentation source |
-| [`docs/manuscript/02_methodology.md`](manuscript/02_methodology.md) | Documentation source |
-| [`docs/manuscript/03_results.md`](manuscript/03_results.md) | Documentation source |
-| [`docs/manuscript/04_conclusion.md`](manuscript/04_conclusion.md) | Documentation source |
-| [`docs/manuscript/05_experimental_setup.md`](manuscript/05_experimental_setup.md) | Documentation source |
-| [`docs/manuscript/06_reproducibility.md`](manuscript/06_reproducibility.md) | Documentation source |
-| [`docs/manuscript/07_scope_and_related_work.md`](manuscript/07_scope_and_related_work.md) | Documentation source |
-| [`docs/manuscript/99_references.md`](manuscript/99_references.md) | Documentation source |
-| [`docs/manuscript/AGENTS.md`](manuscript/AGENTS.md) | Documentation source |
-| [`docs/manuscript/MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md) | Documentation source |
-| [`docs/manuscript/README.md`](manuscript/README.md) | Documentation source |
-| [`docs/manuscript/SYNTAX.md`](manuscript/SYNTAX.md) | Documentation source |
-| [`docs/manuscript/preamble.md`](manuscript/preamble.md) | Documentation source |
-| [`docs/package-maintenance.md`](package-maintenance.md) | Documentation source |
-| [`docs/testing_philosophy.md`](testing_philosophy.md) | Documentation source |
+| [README.md](README.md) | Documentation front door |
+| [repository-standard.md](repository-standard.md) | docxology public-repository standard |
+| [verification.md](verification.md) | Reproducible verification commands |
+| [README.md](../README.md) | Repository front door |
+
+## Guides
+
+| Document | Purpose |
+| --- | --- |
+| [`guides/getting-started.md`](guides/getting-started.md) | guide |
+| [`guides/manuscript-rendering.md`](guides/manuscript-rendering.md) | guide |
+| [`guides/setup.md`](guides/setup.md) | guide |
+| [`guides/testing.md`](guides/testing.md) | guide |
+| [`guides/verification.md`](guides/verification.md) | guide |
+| [`guides/versioning-and-releases.md`](guides/versioning-and-releases.md) | guide |
+
+## Repository documentation
+
+| Document | Purpose |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | repository documentation |
+| [`README.md`](README.md) | repository documentation |
+| [`agent_instructions.md`](agent_instructions.md) | repository documentation |
+| [`api/README.md`](api/README.md) | repository documentation |
+| [`api/index.md`](api/index.md) | repository documentation |
+| [`architecture.md`](architecture.md) | repository documentation |
+| [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
+| [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
+| [`manuscript/02_methodology.md`](manuscript/02_methodology.md) | repository documentation |
+| [`manuscript/03_results.md`](manuscript/03_results.md) | repository documentation |
+| [`manuscript/04_conclusion.md`](manuscript/04_conclusion.md) | repository documentation |
+| [`manuscript/05_experimental_setup.md`](manuscript/05_experimental_setup.md) | repository documentation |
+| [`manuscript/06_reproducibility.md`](manuscript/06_reproducibility.md) | repository documentation |
+| [`manuscript/07_scope_and_related_work.md`](manuscript/07_scope_and_related_work.md) | repository documentation |
+| [`manuscript/99_references.md`](manuscript/99_references.md) | repository documentation |
+| [`manuscript/AGENTS.md`](manuscript/AGENTS.md) | repository documentation |
+| [`manuscript/MANUSCRIPT_STATUS.md`](manuscript/MANUSCRIPT_STATUS.md) | repository documentation |
+| [`manuscript/README.md`](manuscript/README.md) | repository documentation |
+| [`manuscript/SYNTAX.md`](manuscript/SYNTAX.md) | repository documentation |
+| [`manuscript/figures/README.md`](manuscript/figures/README.md) | repository documentation |
+| [`manuscript/preamble.md`](manuscript/preamble.md) | repository documentation |
+| [`package-maintenance.md`](package-maintenance.md) | repository documentation |
+| [`repository-standard.md`](repository-standard.md) | repository documentation |
+| [`testing_philosophy.md`](testing_philosophy.md) | repository documentation |
+| [`verification.md`](verification.md) | repository documentation |
+
+## Manuscript and API
+
+- [manuscript/README.md](manuscript/README.md) — manuscript sources, validation and rendering
+- [api/README.md](api/README.md) — API reference overview
+- [api/index.md](api/index.md) — generated API index
+- [releases/v0.1.0.md](releases/v0.1.0.md) — release notes

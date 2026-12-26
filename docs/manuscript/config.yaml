@@ -40,3 +40,20 @@ testing:
   # Zero-mock tolerance gate (shared BOND preamble).
   max_test_failures: 0
   max_project_test_failures: 0
+
+publication:
+  github_repository: "docxology/bond-diamonds_are_forever"
+  repository_url: "https://github.com/docxology/bond-diamonds_are_forever"
+  release_status: "unreleased"
+
+
+files:
+  - resolved/00_abstract.md
+  - resolved/01_introduction.md
+  - resolved/02_methodology.md
+  - resolved/03_results.md
+  - resolved/04_conclusion.md
+  - resolved/05_experimental_setup.md
+  - resolved/06_reproducibility.md
+  - resolved/07_scope_and_related_work.md
+  - resolved/99_references.md

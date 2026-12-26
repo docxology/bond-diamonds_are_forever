@@ -33,3 +33,11 @@ jobs:
         run: uv run mypy src/ scripts/
       - name: Strict manuscript hydration
         run: uv run python scripts/z_generate_manuscript_variables.py
+
+      - name: Public-repository standard checks
+        run: |
+          uv run python scripts/check_versioning.py --root .
+          uv run python scripts/build_api_docs.py --check
+          uv run python scripts/render_manuscript.py --root . --validate-only
+          uv run python scripts/check_compliance.py --root .
+
