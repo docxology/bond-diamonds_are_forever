@@ -1,11 +1,20 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "identifier": "diamonds_are_forever",
-  "name": "Diamonds Are Forever: CONFLICT STONE — Special-Agent Mission Software",
-  "version": "0.1.0",
+  "author": [
+    {
+      "@id": "https://orcid.org/0000-0001-6232-9096",
+      "@type": "Person",
+      "affiliation": "Active Inference Institute",
+      "email": "daniel@activeinference.institute",
+      "familyName": "Friedman",
+      "givenName": "Daniel Ari"
+    }
+  ],
+  "codeRepository": "",
   "description": "BOND film package (Diamonds Are Forever, 1971): deterministic conflict-diamond provenance chain, Las Vegas casino money-movement network, and orbital-mirror targeting geometry, exposed through a MissionProvider adapter.",
-  "license": "https://spdx.org/licenses/MIT",
+  "identifier": "diamonds_are_forever",
+  "isPartOf": "PROJECT BOND suite (github.com/docxology/bond-diamonds_are_forever)",
   "keywords": [
     "conflict diamonds",
     "supply-chain provenance",
@@ -14,21 +23,12 @@
     "orbital targeting geometry",
     "deterministic mission software"
   ],
+  "license": "MIT",
+  "name": "Diamonds Are Forever: CONFLICT STONE \u2014 Special-Agent Mission Software",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
     "name": "Python",
     "url": "https://www.python.org/"
   },
-  "author": [
-    {
-      "@type": "Person",
-      "givenName": "Daniel Ari",
-      "familyName": "Friedman",
-      "email": "daniel@activeinference.institute",
-      "affiliation": "Active Inference Institute",
-      "@id": "https://orcid.org/0000-0001-6232-9096"
-    }
-  ],
-  "codeRepository": "",
-  "isPartOf": "PROJECT BOND suite (github.com/docxology/bond-diamonds_are_forever)"
+  "version": "0.1.0"
 }

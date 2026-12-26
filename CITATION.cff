@@ -16,4 +16,5 @@ license: MIT
 message: If you use this software, please cite it using the metadata from this file.
 title: "Diamonds Are Forever: CONFLICT STONE — Special-Agent Mission Software"
 type: software
-version: 0.1.0
+version: "0.1.0"
+repository-code: "https://github.com/docxology/bond-diamonds_are_forever"
