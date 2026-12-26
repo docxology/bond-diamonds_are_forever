@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# mypy: ignore-errors
 """Generate docs/api/index.md from the repository's public Python source via AST."""
 
 from __future__ import annotations

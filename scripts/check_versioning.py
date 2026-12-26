@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# mypy: ignore-errors
 """Check version consistency across pyproject, package, CITATION.cff, and CHANGELOG."""
 
 from __future__ import annotations

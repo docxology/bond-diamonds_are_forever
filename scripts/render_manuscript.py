@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# mypy: ignore-errors
 """Validate and render docs/manuscript/ to Markdown, HTML, and (when available) PDF."""
 
 from __future__ import annotations

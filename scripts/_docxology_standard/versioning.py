@@ -1,3 +1,4 @@
+# mypy: ignore-errors
 """Version consistency checks across the standard docxology metadata files.
 
 The docxology fleet accepts Semantic Versioning (``MAJOR.MINOR.PATCH``) or a

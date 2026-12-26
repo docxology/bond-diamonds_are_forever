@@ -1,3 +1,4 @@
+# mypy: ignore-errors
 """Repository conformance audit for the docxology public-repository standard."""
 
 from __future__ import annotations

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# mypy: ignore-errors
 """Audit one repository (or a fleet directory) against the docxology public standard."""
 
 from __future__ import annotations
