@@ -37,3 +37,12 @@ uv run python scripts/z_generate_manuscript_variables.py
 Writes `output/data/manuscript_variables.json` and the token-resolved sections
 to `output/manuscript/`; figures land in `output/figures/` where generated.
 Build the PDF from `output/manuscript/` with Pandoc.
+
+## Public-repository standard snapshot
+
+The numbered `{{TOKEN}}` sources remain the canonical authoring inputs for the
+repository's hydration pipeline (`scripts/z_generate_manuscript_variables.py`).
+The resolved snapshot under `resolved/` is listed in `config.yaml` for the
+docxology public-repository standard validator and renderer, so the manuscript
+validates without unresolved template tokens.
+

@@ -40,3 +40,12 @@ The authoritative source for every metric is the pure domain core in
 injection and never state them in prose — including model constants such as
 thresholds, critical values, and requirements, which are exported as named
 constants from their owning module and reach the prose as tokens.
+
+## Repository standard and navigation
+
+- [documentation-index.md](documentation-index.md) — complete index of repository and standard documents
+- [repository-standard.md](repository-standard.md) — docxology public-repository standard followed here
+- [verification.md](verification.md) — reproducible verification commands and scope
+- [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
+- [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
+- [api/README.md](api/README.md) — API reference index
