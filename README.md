@@ -160,3 +160,7 @@ output/                     regenerated artifacts (figures, hydrated manuscript)
 
 Start with [`docs/README.md`](docs/README.md) for the documentation index, or
 [`docs/architecture.md`](docs/architecture.md) for the module-by-module design.
+
+## License
+
+Released under the repository [LICENSE](LICENSE).
