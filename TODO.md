@@ -4,8 +4,7 @@ Special-agent mission software for the BOND film package *Diamonds Are Forever
 (1971)*: seven pure analytic modules (provenance chain, smuggling corridors, lot
 forensics, casino network, Benford ledger audit, orbital targeting, beam
 physics) behind a frozen `bond-api` `MissionProvider` adapter. For what it *is*,
-read `README.md`; for how it works, `docs/architecture.md`. This file tracks only
-what is left.
+read `README.md`; for how it works, `docs/architecture.md`. This file records the backlog and completed fixes.
 
 **Verified state, re-measured 2026-08-05 in this tree after the C1 fix:**
 `uv run pytest tests/ --cov=src --cov-fail-under=90` → **234 passed**,
@@ -32,8 +31,8 @@ self-references. See the *Round-2 (2026-08-06)* section at the end of this file.
 
 ## Open work
 
-Ordered by priority within each group. Every item names the file, what "done"
-looks like, and the command that closes it. Nothing here has been started.
+Items are grouped by priority. The [Round-2 fixes](#findings-fixed-test-evidence)
+include the completed cycle enumeration and satellite example work.
 
 ### Correctness
 
@@ -134,41 +133,11 @@ value quoted in the text above is what it was when the item closed.
 path resolves only in the bond suite checkout. A copy of this package with no sibling beside it
 failed `uv lock --check`, `uv lock` and `uv sync --extra dev` at `rc=2` with "Distribution not
 found at: file:///<parent>/bond-api"; with a sibling beside it, `uv lock` failed at `rc=1` on the
-3.10 split the floor note above describes. The copy now lives at `vendor/bond-api` (upstream
-`c0362ff0c9d7`), bound by `scripts/vendor.py` and `tests/test_vendor_provenance.py`, and
+3.10 split the floor note above describes. The copy now lives at `vendor/bond-api`. Its
+[provenance](vendor/bond-api/PROVENANCE.json) records the upstream revision.
+`scripts/vendor.py` and `tests/test_vendor_provenance.py` verify the copy, and
 `uv.lock` records `source = { directory = "vendor/bond-api" }` with no `../bond-api` reference
 left. `STANDALONE.md` and the comment above `[tool.uv.sources]` name the copy.
-
-#### C3 — `find_money_cycles` is cited as elementary-circuit enumeration, but is a back-edge DFS
-
-`casino_network.py:98-134` reports one cycle per DFS back edge. That is not the
-elementary-circuit enumeration of Tarjan (1973), which
-`manuscript/07_scope_and_related_work.md:27-29` and `manuscript/99_references.md:41`
-attach to it ("Cycle detection is the elementary-circuit enumeration problem
-[@tarjan1973] restricted to the small canonical graph").
-`manuscript/02_methodology.md:45-48` repeats the citation. Concrete miss —
-a graph where a circuit re-enters an already-finished node:
-
-```python
-edges = [("a","b"), ("a","c"), ("b","d"), ("c","d"), ("d","a")]
-# find_money_cycles() -> (('a','b','d','a'),)   # ('a','c','d','a') is never reported
-# laundering_closure() -> 0.6                    # every edge is on a circuit; the truth is 1.0
-```
-
-The canonical network (three edge-disjoint loops) is unaffected — it really does
-have exactly three circuits and the DFS finds all three — so no published number
-changes. The defect is the general claim, and the under-reporting of
-`laundering_closure` on any graph with overlapping circuits.
-
-**Done:** either the enumerator becomes complete (Johnson 1975 / Tarjan 1973), or
-the docstring and both manuscript sections state that this is back-edge cycle
-*detection* rather than circuit *enumeration* — and the counterexample above is
-pinned as a test so the boundary cannot be forgotten.
-
-**Command:** `uv run pytest tests/test_casino_network.py -v` (the new
-counterexample test must exist and pass), then
-`rg -n "tarjan1973" manuscript/` and check each surviving citation matches the
-implemented behaviour.
 
 ### Verification
 
@@ -311,18 +280,6 @@ same.
 
 **Command:** `rg -n "encircled|first null" manuscript/07_scope_and_related_work.md src/diamonds_are_forever/beam_physics.py`
 (must return hits in both).
-
-#### D2 — `tests/PATTERNS.md` names a class that does not exist
-
-`tests/PATTERNS.md:20` shows `OrbitalsSatellite(altitude_km=-1.0, ...)`. The class
-is `orbital_mirror.Satellite`. Anyone copying the validation-branch pattern gets a
-`NameError`.
-
-**Done:** the snippet names `Satellite` (with its import), and the pattern file
-carries no other symbol that `rg` cannot find in `src/`.
-
-**Command:** `uv run python -c "from diamonds_are_forever.orbital_mirror import Satellite"`
-and `rg -n "Orbitals" tests/` (must be empty).
 
 ### Extension
 
@@ -487,16 +444,16 @@ negative-control test evidence (zero mocks).
 
 ### Findings fixed (test evidence)
 
-- **C3 — money cycles now enumerate completely (Johnson 1975).**
+- **C3 — resolved. Money cycles enumerate completely (Johnson 1975).**
   `casino_network.find_money_cycles` was a back-edge DFS that dropped a circuit
   re-entering an already-visited node, under-reporting `laundering_closure` on
   overlapping graphs (the TODO's own counterexample). It is replaced by a
   complete elementary-circuit enumeration (Johnson 1975, following Tarjan
   1973), verified against an independent brute-force reference. The canonical
   network is unchanged (3 circuits, closure 0.7742), so no published number
-  moved. Tests:
-  `tests/test_casino_network.py::test_a_circuit_reentering_a_shared_done_node_is_not_lost`
-  (the C3 counterexample now finds both circuits) and
+  moved. [The shared-node regression](tests/test_casino_network.py)
+  (`test_a_circuit_reentering_a_shared_done_node_is_not_lost`) checks both
+  circuits and full laundering closure. The independent comparison is
   `test_enumerator_is_complete_against_a_reference` (reported set == reference
   set, no duplicates, including the recursive-unblock arms). Manuscript
   `02_methodology.md` and `07_scope_and_related_work.md` now state complete
@@ -532,9 +489,9 @@ negative-control test evidence (zero mocks).
   assumption (≈83.8% inside the first null, ≈1.19x optimistic irradiance,
   ≈4.6% small diameter) is now cited in `07_scope_and_related_work.md`'s
   Limitations and in the `beam_physics` module docstring.
-- **D2 — `tests/PATTERNS.md` fixed.** `OrbitalsSatellite` ->
-  `orbital_mirror.Satellite` (with import), plus the completeness and
-  two-way-token patterns.
+- **D2 — resolved.** The [validation example](tests/PATTERNS.md#validation-branch)
+  imports `Satellite` from `diamonds_are_forever.orbital_mirror` and constructs
+  it with a negative altitude to exercise the validation error.
 - **E4 — cargo-value sweep (as measured, honest).** Added
   `smuggling_routes.cargo_reduction_sweep` and `CargoSweepPoint`, the live
   8th figure `cargo_sweep.png` (bound in `03_results.md` / figure protocols),
@@ -564,4 +521,4 @@ negative-control test evidence (zero mocks).
 
 ## Workflowz review — 2026-11-10
 
-Bounded review coverage: the supplied excerpts of `AGENTS.md`, `README.md`, `TODO.md`, `pyproject.toml`, `scripts/run_mission.py`, `src/diamonds_are_forever/__init__.py`, `src/diamonds_are_forever/provenance_chain.py`, `src/diamonds_are_forever/orbital_mirror.py`, and the visible portion of `src/diamonds_are_forever/lot_forensics.py` were inspected for correctness, validation, runtime/dependency pins, production substitutes, and test-backed claims. No new independently closable finding has exact sufficient evidence in this packet: C3 and V1–V3 are already tracked in the existing TODO, and the visible runtime floor is `>=3.11` with the documented `bond-api >=3.11` constraint, so no unsupported interpreter or dependency upgrade is proposed. Re-review on a concrete failure or source change in these areas, with the changed implementation and its direct test/runtime evidence.
+Bounded review coverage: the supplied excerpts of `AGENTS.md`, `README.md`, `TODO.md`, `pyproject.toml`, `scripts/run_mission.py`, `src/diamonds_are_forever/__init__.py`, `src/diamonds_are_forever/provenance_chain.py`, `src/diamonds_are_forever/orbital_mirror.py`, and the visible portion of `src/diamonds_are_forever/lot_forensics.py` were inspected for correctness, validation, runtime/dependency pins, production substitutes, and test-backed claims. No new independently closable finding has exact sufficient evidence in this packet: the Round-2 record covers C3 and V1–V3, and the visible runtime floor is `>=3.11` with the documented `bond-api >=3.11` constraint, so no unsupported interpreter or dependency upgrade is proposed. Re-review on a concrete failure or source change in these areas, with the changed implementation and its direct test/runtime evidence.
