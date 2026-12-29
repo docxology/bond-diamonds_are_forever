@@ -36,7 +36,7 @@ Adapter and manifest modules
 
 from __future__ import annotations
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 
 #: The film package identity (BOND slug this mission answers to).
 FILM = "diamonds_are_forever"

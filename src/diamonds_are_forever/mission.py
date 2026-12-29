@@ -38,6 +38,7 @@ from bond_api.protocol import (
 from bond_api.registry import GadgetRegistry
 
 from diamonds_are_forever import (
+    __version__,
     beam_physics,
     benford_audit,
     casino_network,
@@ -50,7 +51,7 @@ from diamonds_are_forever import (
 __all__ = ["CODENAME", "PACKAGE_VERSION", "MissionProvider", "register_gadgets"]
 
 #: Package version this mission reports in provenance.
-PACKAGE_VERSION = "0.1.0"
+PACKAGE_VERSION = __version__
 #: Mission codename (CONFLICT STONE).
 CODENAME = "CONFLICT STONE"
 #: Deterministic RNG seed (0 disables randomness; we have none anyway).

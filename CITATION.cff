@@ -4,7 +4,6 @@ authors:
   given-names: Daniel Ari
   orcid: https://orcid.org/0000-0001-6232-9096
 cff-version: 1.2.0
-date-released: '2026-08-04'
 keywords:
 - conflict diamonds
 - supply-chain provenance
@@ -16,5 +15,5 @@ license: MIT
 message: If you use this software, please cite it using the metadata from this file.
 title: "Diamonds Are Forever: CONFLICT STONE — Special-Agent Mission Software"
 type: software
-version: "0.1.0"
+version: "2026.12.29"
 repository-code: "https://github.com/docxology/bond-diamonds_are_forever"

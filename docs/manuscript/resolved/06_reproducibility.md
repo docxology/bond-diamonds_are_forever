@@ -7,7 +7,7 @@ CONFLICT STONE is reproducible by construction.
   (the provenance block records `wall_time_s = 0`). Routing tie-breaks on an
   insertion counter; adjacency lists and casino names are sorted.
 - **Provenance.** Every mission outcome carries a package version
-  (0.1.0), a fixed seed, and a SHA-256 fingerprint of the exact
+  (2026.12.29), a fixed seed, and a SHA-256 fingerprint of the exact
   canonical inputs — corridors, lot samples, the beam scenario, and the ledger
   included — so an outcome can be audited without re-running the mission.
 - **Lineage.** Two end-to-end runs produce byte-identical debriefs, and two

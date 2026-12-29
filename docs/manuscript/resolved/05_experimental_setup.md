@@ -5,7 +5,7 @@ the pure domain core; there is no random number generation and no mock
 framework.
 
 **Mission configuration.** The package identity `diamonds_are_forever` runs
-under codename `CONFLICT STONE`, version 0.1.0. Keywords
+under codename `CONFLICT STONE`, version 2026.12.29. Keywords
 of the analysis: conflict diamonds, supply-chain provenance, risk-weighted routing, forensic gemology, money laundering, Benford's law, network analysis, orbital targeting geometry, beam delivery physics, deterministic mission software.
 
 **Provenance dataset.** 5 ordered custody handoffs along

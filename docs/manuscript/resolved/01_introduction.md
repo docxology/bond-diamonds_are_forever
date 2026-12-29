@@ -8,7 +8,7 @@ which fixes the contract every mission must satisfy: a `brief`, a `recon`, a
 outcome can be audited without re-running the mission.
 
 This package's identity is `diamonds_are_forever`, version
-0.1.0, under codename CONFLICT STONE. It adapts seven
+2026.12.29, under codename CONFLICT STONE. It adapts seven
 pure analytic cores to the protocol, tracing the film's operation from the mine
 to the satellite:
 
