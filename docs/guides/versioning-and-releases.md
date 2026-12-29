@@ -1,9 +1,14 @@
 # Versioning and releases
 
-The current version is `0.1.0`. It is aligned across `pyproject.toml`
-(or the declared equivalent manifest), the package version, `CITATION.cff`,
-and the newest released heading in `CHANGELOG.md`.
+The development version is `2026.12.29`. Use CalVer `YYYY.MM.DD[.N]` and
+increment the optional final number for another version on the same day.
+Keep the project manifest, lockfile, package version, citation, CodeMeta,
+manuscript configuration and planned changelog entry in sync. Add
+`date-released` to the citation when the release is published.
 
-Before release: run the checks in [../verification.md](../verification.md), add
+The previous citation for [v0.1.0](../releases/v0.1.0.md) recorded
+`2026-08-04`. Its release notes and changelog entry retain their original dates.
+
+Before release, run the checks in [../verification.md](../verification.md), add
 or update release notes under `docs/releases/`, and tag only with maintainer
 authorization. Never move or delete tags or minted DOIs.
