@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Added a public Sidecar manifest and plain lock with documentation and
+  tests for the repository name and empty metadata fields.
+
 ### Fixed
 
 - Link the completed cycle and satellite example tasks to their regression and corrected example.
