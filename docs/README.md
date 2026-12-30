@@ -49,3 +49,12 @@ constants from their owning module and reach the prose as tokens.
 - [guides/getting-started.md](guides/getting-started.md) · [guides/testing.md](guides/testing.md) · [guides/manuscript-rendering.md](guides/manuscript-rendering.md) · [guides/versioning-and-releases.md](guides/versioning-and-releases.md)
 - [manuscript/README.md](manuscript/README.md) — manuscript sources and build/validation notes
 - [api/README.md](api/README.md) — API reference index
+
+## Repository metadata
+
+The [Sidecar manifest](../.docxology/manifest.toml) identifies this repository
+by its GitHub name. The [plain lock](../.docxology/.sidecar-lock.toml) lists
+no recipients or sealed files. Neither file supplies mission inputs.
+
+Run `uv run --no-sync pytest tests/test_sidecar.py -q` after installing the
+development dependencies to check the public metadata.
